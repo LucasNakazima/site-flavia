@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0a0d" />
+    <title>Para você, meu amor ♡</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+      :root {
+        --bg: #0b0a0d;
+        --panel: #151218;
+        --ink: #f8f0f2;
+        --muted: #b6a9b0;
+        --pink: #e7a0b9;
+        --red: #bd293b;
+        --line: #ffffff20;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0.055;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1080px, calc(100% - 42px));
+        margin: auto;
+      }
+      .mono {
+        font:
+          10px "DM Mono",
+          monospace;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--pink);
+      }
+      .nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        padding: 25px 5vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font: italic 21px "Playfair Display";
+      }
+      .nav a:last-child {
+        font: 10px "DM Mono";
+        letter-spacing: 0.12em;
+        color: #d6c5cc;
+        text-transform: uppercase;
+      }
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 48%,
+          #492434 0,
+          #21131e 34%,
+          #0b0a0d 72%
+        );
+        padding: 100px 20px 70px;
+      }
+      .orb {
+        position: absolute;
+        width: min(62vw, 600px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #f2dbe3,
+          #b98a9e 48%,
+          #6b435b 70%,
+          transparent 71%
+        );
+        opacity: 0.12;
+        filter: blur(2px);
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 {
+        font: 500 clamp(55px, 10vw, 112px)/0.98 "Playfair Display";
+        letter-spacing: -0.05em;
+        margin: 22px 0;
+      }
+      .hero h1 em,
+      h2 em {
+        color: var(--pink);
+        font-weight: 500;
+      }
+      .hero p {
+        max-width: 520px;
+        margin: 20px auto 32px;
+        color: #d1c1c9;
+        font-weight: 300;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      .button {
+        display: inline-block;
+        padding: 14px 22px;
+        border: 1px solid #e7a0b977;
+        border-radius: 50px;
+        color: #f8dce6;
+        font: 10px "DM Mono";
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        transition: 0.25s;
+      }
+      .button:hover {
+        background: #e7a0b91a;
+        transform: translateY(-3px);
+      }
+      .hint {
+        position: absolute;
+        bottom: 25px;
+        color: #8f8189;
+        font: 9px "DM Mono";
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      section {
+        padding: 105px 0;
+      }
+      .heading {
+        margin-bottom: 42px;
+      }
+      .heading h2 {
+        font: 500 clamp(39px, 6vw, 67px)/1.05 "Playfair Display";
+        letter-spacing: -0.04em;
+        margin: 14px 0;
+      }
+      .heading p {
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 550px;
+        font-size: 14px;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+        align-items: center;
+      }
+      .quote {
+        padding: 38px;
+        border: 1px solid var(--line);
+        background: linear-gradient(140deg, #211820, #121015);
+        position: relative;
+      }
+      .quote:after {
+        content: "♡";
+        position: absolute;
+        right: 25px;
+        top: 14px;
+        color: #e7a0b944;
+        font-size: 28px;
+      }
+      .quote p {
+        font: italic 26px/1.55 "Playfair Display";
+        color: #f1dfe6;
+        margin: 8px 0 24px;
+      }
+      .quote small {
+        font: 9px "DM Mono";
+        letter-spacing: 0.15em;
+        color: var(--pink);
+        text-transform: uppercase;
+      }
+      .gallery {
+        background: linear-gradient(180deg, #0b0a0d, #171018 50%, #0b0a0d);
+      }
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .photo-card {
+        background: #151218;
+        border: 1px solid var(--line);
+        padding: 12px;
+        min-width: 0;
+      }
+      .photo-frame {
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 35%,
+          #593448,
+          #211721 65%,
+          #121015
+        );
+        display: grid;
+        place-items: center;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+      .photo-frame.has-image img {
+        display: block;
+      }
+      .photo-frame.has-image .placeholder {
+        display: none;
+      }
+      .placeholder {
+        text-align: center;
+        padding: 25px;
+        color: #d8c0cb;
+      }
+      .placeholder .symbol {
+        font-size: 45px;
+        color: #e7a0b9;
+        display: block;
+        margin-bottom: 15px;
+      }
+      .placeholder strong {
+        display: block;
+        font: italic 24px "Playfair Display";
+        font-weight: 500;
+      }
+      .placeholder span {
+        display: block;
+        font: 9px "DM Mono";
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #b9a5b0;
+        margin-top: 12px;
+      }
+      .photo-caption {
+        padding: 18px 8px 10px;
+      }
+      .photo-caption h3 {
+        font: italic 24px "Playfair Display";
+        margin: 0 0 7px;
+      }
+      .photo-caption p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0;
+      }
+      .upload {
+        display: inline-block;
+        margin-top: 15px;
+        cursor: pointer;
+        padding: 10px 13px;
+        border: 1px solid #e7a0b966;
+        border-radius: 30px;
+        font: 9px "DM Mono";
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #f3c9d7;
+      }
+      .upload input {
+        display: none;
+      }
+      .car-note {
+        padding: 80px 0;
+        background: radial-gradient(ellipse at 50% 100%, #3b1520, #0b0a0d 70%);
+        text-align: center;
+      }
+      .car-note h2 {
+        font: 500 clamp(38px, 6vw, 65px) "Playfair Display";
+        margin: 15px 0;
+      }
+      .car-note p {
+        max-width: 590px;
+        margin: 0 auto;
+        color: #c5b6bd;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 13px;
+      }
+      .reason {
+        border: 1px solid var(--line);
+        padding: 25px;
+        background: linear-gradient(140deg, #1d171e, #100e13);
+        min-height: 175px;
+      }
+      .reason span {
+        font: 10px "DM Mono";
+        color: var(--pink);
+      }
+      .reason h3 {
+        font: italic 23px "Playfair Display";
+        font-weight: 500;
+        margin: 28px 0 8px;
+      }
+      .reason p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+      }
+      .letter {
+        background: radial-gradient(ellipse at 50% 65%, #3b1c2b, #0b0a0d 70%);
+        text-align: center;
+      }
+      .letter-box {
+        max-width: 720px;
+        margin: auto;
+        padding: 50px 45px;
+        border: 1px solid #e7a0b955;
+        background: #110e13d9;
+      }
+      .letter-box h2 {
+        font: italic 42px "Playfair Display";
+        margin: 15px 0 25px;
+      }
+      .letter-box p {
+        font: italic clamp(18px, 2.5vw, 24px)/1.8 "Playfair Display";
+        color: #e8d8df;
+      }
+      .signature {
+        font: italic 24px "Playfair Display";
+        color: var(--pink);
+        margin-top: 30px;
+      }
+      .heart {
+        display: inline-block;
+        animation: beat 1.3s infinite;
+      }
+      @keyframes beat {
+        50% {
+          transform: scale(1.2);
+        }
+      }
+      footer {
+        text-align: center;
+        padding: 28px;
+        color: #887982;
+        font: 9px "DM Mono";
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border-top: 1px solid var(--line);
+      }
+      .fade {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.8s;
+      }
+      .fade.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          width: calc(100% - 30px);
+        }
+        section {
+          padding: 78px 0;
+        }
+        .intro,
+        .photo-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+        .photo-frame {
+          height: 390px;
+        }
+        .reasons {
+          grid-template-columns: 1fr;
+        }
+        .reason {
+          min-height: 145px;
+        }
+        .letter-box {
+          padding: 35px 22px;
+        }
+        .letter-box h2 {
+          font-size: 35px;
+        }
+        .nav {
+          padding: 20px;
+        }
+        .hero h1 {
+          font-size: clamp(53px, 15vw, 85px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="logo" href="#"></span></a
+      ><a href="#carta">uma mensagem para você ↓</a>
+    </nav>
+    <header class="hero">
+      <div class="orb"></div>
+      <div class="hero-inner">
+        <div class="mono">um pequeno cantinho feito só para você Flávia</div>
+        <h1>Flávia você é meu<br /><em>lugar favorito.</em></h1>
+        <p>
+          Entre músicas, sonhos, carros, risadas e tantos detalhes que fazem
+          parte do seu mundo… existe uma coisa que eu nunca quero deixar de
+          dizer:
+        </p>
+        <a class="button" href="#fotos">vem descobrir ♡</a>
+      </div>
+      <div class="hint">feito com amor · role para baixo</div>
+    </header>
+    <main>
+      <section>
+        <div class="wrap intro">
+          <div class="fade">
+            <div class="mono">01 / antes de tudo</div>
+            <div class="heading">
+              <h2>Eu amo conhecer<br />o seu <em>mundo.</em></h2>
+              <p>
+                Gosto de descobrir as coisas que você ama, ouvir você falar
+                sobre elas e conhecer cada pedacinho da pessoa incrível que você
+                é. Esse site é uma mistura de algumas dessas coisas — mas,
+                principalmente, é sobre você.
+              </p>
+            </div>
+          </div>
+          <div class="quote fade">
+            <p>
+              “De todas as coisas bonitas que existem por aí, minha favorita
+              ainda é poder dividir meus dias com você.”
+            </p>
+            <small>uma verdade minha, sempre</small>
+          </div>
+        </div>
+      </section>
+      <section class="gallery" id="fotos">
+        <div class="wrap">
+          <div class="heading fade">
+            <div class="mono">02 / minhas pessoas favoritas</div>
+            <h2>O que eu mais gosto<br />de <em>admirar.</em></h2>
+          </div>
+          <div class="photo-grid">
+            <article class="photo-card fade">
+              <div class="photo-frame has-image" id="herFrame">
+                <img id="herImage" src="./img/flavia.jpeg"/>
+              </div>
+              <div class="photo-caption">
+                <h3>Ela. Simples assim.</h3>
+                <p>
+                  Meu sorriso favorito, minha companhia preferida e uma das
+                  melhores partes dos meus dias simplesmente meu plost twinst do ano.
+                </p>
+              </div>
+            </article>
+            <article class="photo-card fade">
+              <div class="photo-frame has-image" id="carFrame">
+                <img id="carImage" src="./img/golf.jpeg" alt="Foto do carro dela" />
+              </div>
+              <div class="photo-caption">
+                <h3>O carro dela.</h3>
+                <p>
+                  Porque eu também gosto de conhecer e admirar as coisas que
+                  fazem você feliz.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="car-note">
+        <div class="wrap fade">
+          <div class="mono">03 / nossos rolês</div>
+          <h2>Que venham muitas<br /><em>estradas juntos.</em></h2>
+          <p>
+            Que nunca faltem passeios sem pressa, músicas boas tocando,
+            conversas que fazem o caminho passar rápido e histórias que um dia
+            vamos lembrar sorrindo. Meu destino favorito é qualquer lugar onde
+            eu possa estar com você.
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <div class="heading fade">
+            <div class="mono">04 / motivos que não cabem em uma lista</div>
+            <h2>Coisas que fazem<br />eu amar <em>você.</em></h2>
+          </div>
+          <div class="reasons">
+            <article class="reason fade">
+              <span>01 — SEU JEITO</span>
+              <h3>Você sendo você.</h3>
+              <p>
+                Seu jeito único de enxergar o mundo e deixar tudo mais
+                interessante.
+              </p>
+            </article>
+            <article class="reason fade">
+              <span>02 — SEU SORRISO</span>
+              <h3>Meu ponto fraco.</h3>
+              <p>
+                Porque ver você feliz é uma das coisas que mais gosto nessa
+                vida.
+              </p>
+            </article>
+            <article class="reason fade">
+              <span>03 — NÓS DOIS</span>
+              <h3>Nossa parceria.</h3>
+              <p>
+                Até os momentos simples ficam especiais quando são
+                compartilhados com você.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="letter" id="carta">
+        <div class="wrap fade">
+          <div class="mono">05 / leia sempre que quiser</div>
+          <div class="letter-box">
+            <div style="font-size: 25px; color: var(--pink)">♡</div>
+            <h2>Meu amor,</h2>
+            <p>
+              Eu queria que você nunca tivesse dúvidas do quanto é importante
+              para mim. Eu amo você. Amo seu jeito, suas manias, seus gostos,
+              seu sorriso e até os pequenos detalhes que talvez você nem
+              perceba.
+            </p>
+            <p>
+              Quero continuar conhecendo seu mundo, apoiando seus sonhos,
+              vivendo novas experiências e criando lembranças ao seu lado. Não
+              preciso que todos os dias sejam perfeitos; só quero que a gente
+              continue escolhendo caminhar junto, com carinho, respeito e amor.
+            </p>
+            <p>
+              Obrigado por ser você e por fazer parte da minha vida. Se eu
+              pudesse escolher de novo, escolheria você — de novo e de novo.
+            </p>
+            <div class="signature">
+              Eu te amo muito. <span class="heart">♥</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>feito especialmente para você · com amor, sempre ♡</footer>
+    <script>
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".fade").forEach((el) => io.observe(el));
+      document.querySelectorAll("input[type=file]").forEach((input) =>
+        input.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!file.type.startsWith("image/")) {
+            alert("Escolha um arquivo de imagem.");
+            return;
+          }
+          const target = input.dataset.target,
+            frame = document.getElementById(target + "Frame"),
+            img = document.getElementById(target + "Image");
+          const reader = new FileReader();
+          reader.onload = () => {
+            img.src = reader.result;
+            frame.classList.add("has-image");
+          };
+          reader.readAsDataURL(file);
+        }),
+      );
+    </script>
+  </body>
+</html>
